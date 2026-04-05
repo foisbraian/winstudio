@@ -20,18 +20,18 @@ function App() {
 
       if (error) {
         if (error.code === '23505') {
-          setMessage('¡Ya estás en la lista! Te avisaremos pronto.')
+          setMessage("You're already on the list! We'll notify you soon.")
         } else {
-          setMessage('Hubo un error. Intenta de nuevo.')
+          setMessage('There was an error. Please try again.')
         }
         setStatus('error')
       } else {
         setStatus('success')
-        setMessage('¡Genial! Ya eres parte de WinStudio. Te avisaremos pronto.')
+        setMessage("Awesome! You're now part of WinStudio. We'll notify you soon.")
       }
     } catch (err) {
       setStatus('error')
-      setMessage('Algo salió mal. Intenta de nuevo.')
+      setMessage('Something went wrong. Please try again.')
     }
   }
 
