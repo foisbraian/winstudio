@@ -3,7 +3,7 @@
 :root {
   --primary: #00e5ff;
   --primary-glow: rgba(0, 229, 255, 0.5);
-  --secondary: #ff6e91; /* Mascot cheeks */
+  --secondary: #ff6e91;
   --bg-deep: #050505;
   --bg-card: rgba(20, 20, 25, 0.7);
   --text-main: #ffffff;
@@ -13,7 +13,7 @@
   --accent-gradient: linear-gradient(135deg, #00e5ff 0%, #00aaff 100%);
 }
 
-* {
+*, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -98,8 +98,8 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5rem 0;
-  margin-bottom: 4rem;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
 }
 
 .logo-container {
@@ -140,6 +140,43 @@ nav {
   border-color: var(--primary);
 }
 
+/* Hero & Video Styles */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 2rem 6rem;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px;
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.hero-video-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 2rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px var(--primary-glow);
+  background: #000;
+}
+
+.hero-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
 /* Animations */
 @keyframes float {
   0% { transform: translateY(0px); }
@@ -153,12 +190,19 @@ nav {
 
 /* Section Spacing */
 section {
-  padding: 80px 0;
+  padding: 40px 0;
 }
 
 /* Responsive */
 @media (max-width: 768px) {
   .waitlist-form {
     flex-direction: column;
+  }
+  .hero {
+    padding: 1rem 1.5rem 4rem;
+  }
+  .hero-video-container {
+    margin-top: 1.5rem;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--primary-glow);
   }
 }

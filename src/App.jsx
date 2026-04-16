@@ -1,7 +1,8 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CheckCircle, ArrowRight, Video, Zap, MousePointer2, Sparkles, MoveRight } from 'lucide-react'
+import { CheckCircle, ArrowRight, Video, Zap, Sparkles, MoveRight } from 'lucide-react'
 import { supabase } from './lib/supabase'
+import introVideo from './assets/intro.mp4'
 
 function App() {
   const [email, setEmail] = useState('')
@@ -11,7 +12,6 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (!email) return
-
     setStatus('loading')
     try {
       const { error } = await supabase
@@ -36,9 +36,9 @@ function App() {
   }
 
   return (
-    <div className="container">
+    <>
       {/* Navigation */}
-      <motion.nav 
+      <motion.nav
         initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5 }}
@@ -46,9 +46,6 @@ function App() {
         <div className="logo-container">
           <img src="/logo-winstudio.png" alt="WinStudio Logo" className="logo-img" />
           <span>WinStudio</span>
-        </div>
-        <div className="nav-links">
-          {/* Add links later if needed */}
         </div>
       </motion.nav>
 
@@ -112,6 +109,25 @@ function App() {
             )}
           </motion.div>
         </div>
+
+        {/* Video Showcase (Screen Studio Style) */}
+        <motion.div
+          className="hero-video-container"
+          initial={{ opacity: 0, y: 40, scale: 0.95 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+        >
+          <video
+            className="hero-video"
+            autoPlay
+            loop
+            muted
+            playsInline
+          >
+            <source src={introVideo} type="video/mp4" />
+          </video>
+        </motion.div>
       </section>
 
       {/* Features Grid */}
@@ -155,7 +171,7 @@ function App() {
               whileInView={{ y: 0, opacity: 1 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1 }}
-              whileHover={{ translateY: -5, background: 'rgba(255,255,255,0.05)' }}
+              whileHover={{ y: -5, background: 'rgba(255,255,255,0.05)' }}
             >
               <div style={{ marginBottom: '1.5rem', background: 'rgba(0, 229, 255, 0.1)', padding: '0.75rem', borderRadius: '12px', display: 'inline-block' }}>
                 {feat.icon}
@@ -228,7 +244,7 @@ function App() {
         zIndex: -1,
         borderRadius: '50%'
       }}></div>
-    </div>
+    </>
   )
 }
 
